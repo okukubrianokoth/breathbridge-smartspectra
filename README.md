@@ -14,6 +14,27 @@ A consent-first desktop wellness & accessibility application built with **Electr
 - Presage SmartSpectra API key from [smartspectra.presagetech.com](https://smartspectra.presagetech.com/)
 
 ## Setup & Run
+
+### Windows PowerShell
+
+Run these commands from Windows PowerShell, not from WSL:
+
+```powershell
+cd C:\Users\admin\Documents\breathbridge-smartspectra
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+npm.cmd ci
+npm.cmd run build
+npm.cmd run start:nosandbox
+```
+
+The `postinstall` script downloads the Windows Electron binary. Use `npm.cmd`
+because PowerShell 5.1 may block `npm.ps1` under its default script policy.
+
+If you are currently inside WSL, type `exit` first, then run the commands above
+from Windows PowerShell. Do not run Windows `Remove-Item` commands inside WSL.
+
+### macOS or Linux
+
 1. Install dependencies:
    ```bash
    npm install
