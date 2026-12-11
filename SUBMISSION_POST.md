@@ -41,6 +41,12 @@ The 30-second and 45-second recordings show live breathing-rate values from
 SmartSpectra. The 23-second recording shows the live session startup and
 validation state.
 
+**Recording clarity:** My laptop has a very low-quality built-in camera. Its
+image is heavily blurred and cannot capture a clearer view, and it also cannot
+reliably deliver the stable 30 FPS stream SmartSpectra needs. The recordings
+therefore reflect my camera's hardware limitation, not the app's intended
+live-sensing quality.
+
 The [demo walkthrough](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/DEMO_WALKTHROUGH.md)
 explains every step.
 
