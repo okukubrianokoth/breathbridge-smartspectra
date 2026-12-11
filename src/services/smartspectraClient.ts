@@ -140,10 +140,18 @@ export class SmartSpectraSessionController {
         video: {
           width: { ideal: 1280 },
           height: { ideal: 720 },
-          frameRate: { ideal: 30 },
+          frameRate: { exact: 30 },
           facingMode: 'user',
         },
       });
+
+      const frameRate = stream.getVideoTracks()[0]?.getSettings().frameRate;
+      if (frameRate !== undefined && frameRate < 29) {
+        stream.getTracks().forEach((track) => track.stop());
+        throw new Error(
+          `This camera reports ${frameRate.toFixed(1)} FPS. SmartSpectra requires a stable 30 FPS camera stream. Use a 30 FPS external webcam or another camera.`
+        );
+      }
 
       this.hostStream = stream;
       callbacks.onStream(stream);
@@ -159,6 +167,11 @@ export class SmartSpectraSessionController {
       if (errorName === 'NotAllowedError') {
         throw new Error(
           'Camera permission was denied. Allow camera access in Electron and retry.'
+        );
+      }
+      if (errorName === 'OverconstrainedError') {
+        throw new Error(
+          'This camera cannot provide a stable 30 FPS stream. Use a 30 FPS external webcam or another camera.'
         );
       }
       throw err;

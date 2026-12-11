@@ -55,6 +55,12 @@ from Windows PowerShell. Do not run Windows `Remove-Item` commands inside WSL.
 The app also includes a simulated demo mode that exercises the pacer and
 hands-free communicator without a camera or API key.
 
+Live SmartSpectra measurement requires a camera that can provide a stable
+30 FPS stream. A blurry or low-frame-rate built-in camera can still be
+accepted by Windows, but it will not produce reliable physiological
+measurements. Use a physical 30 FPS USB webcam when the built-in camera cannot
+meet this requirement.
+
 ## Submission Assets
 - [Challenge submission article](./SUBMISSION_POST.md)
 - [Demo walkthrough](./DEMO_WALKTHROUGH.md)
