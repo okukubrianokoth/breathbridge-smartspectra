@@ -129,3 +129,20 @@ npm run start:nosandbox
 ```
 
 The simulated demo mode does not require a camera or API key.
+
+### Windows camera requirement
+
+Windows users should run the project from Windows PowerShell, not WSL:
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+npm.cmd run start:nosandbox
+```
+
+The live SmartSpectra path requires a stable 30 FPS camera stream. The app
+requests exactly 30 FPS and reports a clear error when the camera cannot
+provide it. A blurry or low-frame-rate built-in camera may still be accepted
+by Windows, but it cannot produce reliable physiological measurements.
+Use a physical 30 FPS USB webcam when the built-in camera cannot meet the
+requirement.
