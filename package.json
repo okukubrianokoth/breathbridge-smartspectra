@@ -1,0 +1,40 @@
+{
+  "name": "breathbridge-smartspectra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consent-first real-time biofeedback pacer and hands-free accessibility switch powered by Presage SmartSpectra SDK.",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "start:nosandbox": "npm run build && electron . --no-sandbox"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0",
+    "dotenv": "^16.4.5",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.7.1",
+    "electron": "^33.2.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "koffi@2.16.4": true,
+    "protobufjs@7.6.6": true,
+    "esbuild@0.21.5": true
+  }
+}
