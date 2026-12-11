@@ -22,13 +22,24 @@ use cases rather than a generic metrics dashboard.
 
 ## Demo
 
-The demo is deliberately labeled as simulated data. It lets judges exercise the
-full interaction flow without a webcam or API key.
+The repository includes a deliberately labeled simulated demo that lets judges
+exercise the full interaction flow without a webcam or API key. It also includes
+real Windows camera recordings from the live SmartSpectra path.
 
 - [Watch the 12-second demo video](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/demo.mp4)
 - [Demo preview image](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/demo-frame.png)
 - [Consent and privacy screenshot](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/screenshots/01-consent.png)
 - [Adaptive pacing and accessibility screenshot](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/screenshots/02-demo-session.png)
+
+### Real live camera recordings
+
+- [23-second live camera recording](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/recordings/2026-12-11-234307.mp4)
+- [30-second live camera recording](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/recordings/2026-12-11-235913.mp4)
+- [45-second live camera recording](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/recordings/2026-12-12-001244.mp4)
+
+The 30-second and 45-second recordings show live breathing-rate values from
+SmartSpectra. The 23-second recording shows the live session startup and
+validation state.
 
 The [demo walkthrough](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/DEMO_WALKTHROUGH.md)
 explains every step.

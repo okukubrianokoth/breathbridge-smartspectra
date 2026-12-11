@@ -68,3 +68,6 @@ meet this requirement.
 - [Adaptive pacing and accessibility screenshot](./submission-assets/screenshots/02-demo-session.png)
 - [12-second demo video](./submission-assets/demo.mp4)
 - [Demo video preview](./submission-assets/demo-frame.png)
+- [Live camera recording — 23 seconds](./submission-assets/recordings/2026-12-11-234307.mp4)
+- [Live camera recording — 30 seconds](./submission-assets/recordings/2026-12-11-235913.mp4)
+- [Live camera recording — 45 seconds](./submission-assets/recordings/2026-12-12-001244.mp4)
