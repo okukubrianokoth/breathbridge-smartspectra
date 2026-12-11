@@ -1,78 +1,124 @@
-# BreathBridge: Turning SmartSpectra Signals into Calm and Communication
+---
+title: BreathBridge - Turning SmartSpectra Signals into Calm and Communication
+published: true
+tags: devchallenge, presagechallenge
+---
 
-## What I built
+*This is a submission for the [Presage SmartSpectra SDK Challenge: Round Two](https://dev.to/challenges/presage-2026-12-09).*
 
-BreathBridge is a consent-first Electron desktop app that turns real-time camera-derived human signals into two useful experiences:
+## What I Built
 
-1. **Adaptive biofeedback pacing:** SmartSpectra breathing and cardio metrics guide an inhale/hold/exhale pacer toward a calmer cadence.
-2. **Hands-free communication:** SmartSpectra blink detection activates a row-scanned communication board, allowing users to speak phrases without hand input.
+BreathBridge is a consent-first desktop application that turns real-time,
+camera-derived human signals into two useful experiences:
 
-The app is designed around a practical accessibility and wellness use case rather than a generic dashboard.
+1. **Adaptive biofeedback pacing:** SmartSpectra breathing and cardio metrics
+   guide an inhale/hold/exhale pacer toward a calmer cadence.
+2. **Hands-free communication:** Stable SmartSpectra blink detection activates
+   a row-scanned communication board, allowing a person to speak a phrase
+   without hand input.
 
-## Why it matters
+The project is designed around practical accessibility and everyday wellness
+use cases rather than a generic metrics dashboard.
 
-Breathing tools often use fixed timers, while assistive switches often require a physical button or a specialized device. BreathBridge connects the camera-derived signals already available through Presage SmartSpectra to meaningful interactions:
+## Demo
 
-- A person can receive pacing that adapts to their current breathing rate.
-- A person with limited hand mobility can select and speak a communication phrase with an intentional blink.
-- The app explains camera use and requires explicit consent before live sensing starts.
+The demo is deliberately labeled as simulated data. It lets judges exercise the
+full interaction flow without a webcam or API key.
 
-## SmartSpectra integration
+- [Watch the 12-second demo video](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/demo.mp4)
+- [Demo preview image](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/demo-frame.png)
+- [Consent and privacy screenshot](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/screenshots/01-consent.png)
+- [Adaptive pacing and accessibility screenshot](https://github.com/okukubrianokoth/breathbridge-smartspectra/raw/master/submission-assets/screenshots/02-demo-session.png)
 
-The live session requests breathing, cardio, and face metrics from `@smartspectra/node-sdk`. The renderer decodes the metrics packet and produces a compact `VitalsSnapshot` containing:
+The [demo walkthrough](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/DEMO_WALKTHROUGH.md)
+explains every step.
 
-- Pulse rate and confidence
-- Breathing rate and confidence
-- Chest respiratory waveform value
-- Stable blink detection
-- Stable talking detection
-- Dominant expression
-- Signal validation hints and stability
+## Code
 
-The adaptive pacer reads the detected breathing rate and changes the target cadence. The accessibility board uses stable blink events as a single-switch trigger and debounces repeated detections.
+[Public GitHub repository](https://github.com/okukubrianokoth/breathbridge-smartspectra)
 
-## Privacy and consent
+The repository includes the complete Electron, React, TypeScript, and
+SmartSpectra SDK implementation plus setup instructions in the
+[README](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/README.md).
 
-BreathBridge does not activate the camera at launch. Live sensing starts only after the user checks the consent box. The app:
+## How It Responds to Human Signals
 
-- Keeps raw camera frames inside the local SmartSpectra runtime
-- Does not record or save camera frames
-- Keeps decoded values in volatile React state
-- Disables SDK telemetry by default
-- Provides a clear non-medical disclaimer
+The live session creates a `SmartSpectraSDK` and requests breathing, cardio,
+and face metrics:
 
-The complete disclosure is available in [PRIVACY_AND_CONSENT.md](./PRIVACY_AND_CONSENT.md).
+- `breathingMetrics`
+- `cardioMetrics`
+- `faceMetrics`
 
-## Simulated demo mode
+The renderer receives SmartSpectra metric buffers, decodes them with
+`decodeMetrics`, and creates a compact `VitalsSnapshot`.
 
-The app includes a clearly labeled simulated demo so judges and reviewers can exercise the pacer and switch communicator without a camera or API key. It produces realistic changing pulse, breathing, and blink signals while keeping the UI behavior identical.
+The app responds to those live signals in two ways:
 
-## Screenshots
+- **Breathing rate controls pacing:** A detected breathing rate selects a
+  gentler target cadence. The pacer then guides inhale, hold, and exhale
+  phases toward that target.
+- **Stable blink detection controls the switch:** A stable, intentional blink
+  activates the currently highlighted communication card. The switch is
+  debounced to prevent rapid repeated triggers.
 
-### Consent and privacy gate
+The live path uses `navigator.mediaDevices.getUserMedia` only after the user
+has accepted the consent disclosure. The stream is passed to the SDK with
+`sdk.useMediaStream(stream)`, then the SDK session starts.
 
-![BreathBridge consent and privacy gate](./submission-assets/screenshots/01-consent.png)
+The repository's
+[SmartSpectra client](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/src/services/smartspectraClient.ts)
+shows the complete integration, metric decoding, validation handling, and
+session cleanup.
 
-### Adaptive pacing and hands-free communication
+## Prize Categories
 
-![BreathBridge simulated demo session](./submission-assets/screenshots/02-demo-session.png)
+I am entering both categories:
 
-## Demo video
+- **Best Game or Interactive Experience:** Live breathing signals shape the
+  pacing experience, while stable blink signals shape the row-scanned
+  communication interaction. The experience is immediately usable and gives
+  the user direct feedback.
+- **Best Accessibility or Wellbeing Use:** BreathBridge is designed for people
+  with limited hand mobility and for people who want a simple, consent-first
+  breathing guide. It uses an accessible single-switch interaction, clear
+  consent language, a non-medical disclaimer, and an explicit no-camera demo
+  path.
 
-[Watch the 12-second demo walkthrough](./submission-assets/demo.mp4)
+## Consent and Data Handling
 
-![Demo preview](./submission-assets/demo-frame.png)
+BreathBridge uses an explicit consent gate. The camera never activates at
+launch, and live sensing begins only after the user reads the disclosure and
+checks the consent box.
 
-## Built with
+- **Camera access:** The app requests camera access only for the live session.
+  Raw frames remain inside the local Electron process and the Presage
+  SmartSpectra native runtime.
+- **Recording and storage:** The app does not record or save camera frames.
+  Decoded values remain in volatile React state and are cleared when the user
+  stops/reset the session or closes the app.
+- **SDK telemetry:** SmartSpectra diagnostic telemetry is disabled by default.
+  The consent screen exposes it as an explicit opt-in checkbox.
+- **Sharing:** No camera frames or vitals are sent to a third-party LLM,
+  analytics service, or external AI service.
+- **Retention and deletion:** Session values are kept only in memory.
+  **Clear Session RAM** clears the current values, and **Stop Camera & Reset**
+  stops the SDK, stops media tracks, and clears the session.
+- **API key handling:** A key from `.env` is exposed to the renderer only as
+  runtime configuration. A session-only key can also be entered in the
+  consent screen. Keys are not written by the app to persistent storage.
+- **SDK telemetry disclosure:** When telemetry is enabled by the user,
+  SmartSpectra may send the diagnostic data described by Presage. The app
+  does not send video or decoded vitals to an external AI service.
 
-- Presage SmartSpectra Node.js SDK
-- Electron
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Web Speech API
+The complete disclosure is in
+[PRIVACY_AND_CONSENT.md](https://github.com/okukubrianokoth/breathbridge-smartspectra/blob/master/PRIVACY_AND_CONSENT.md).
 
-## Run it
+BreathBridge is not a medical device. It does not diagnose, treat, screen for,
+or make medical decisions about health conditions. It supports general
+wellbeing pacing and hands-free interface control only.
+
+## Run It
 
 ```bash
 npm install
@@ -82,8 +128,4 @@ npm run build
 npm run start:nosandbox
 ```
 
-The simulated demo mode can be launched without a camera or API key.
-
-## Challenge fit
-
-BreathBridge uses real-time camera-derived signals in a way that responds meaningfully to the person using the app. It combines wellness pacing and accessibility control, demonstrates consent-first camera handling, and includes a no-key demo path for easy evaluation.
+The simulated demo mode does not require a camera or API key.
